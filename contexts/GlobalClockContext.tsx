@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
+import { isGuestMode } from '../lib/guestClient';
 
 interface GlobalClock {
   month: number;
@@ -135,9 +136,22 @@ export const GlobalClockProvider: React.FC<{ children: React.ReactNode }> = ({ c
       });
     }, 60000);
 
+    // Guests have no server cron or realtime feed, so check the clock locally.
+    const guestPoll = isGuestMode()
+      ? setInterval(async () => {
+          const { data } = await supabase.from('global_game_clock').select('month, year').eq('id', 1).maybeSingle();
+          setClock(current => {
+            if (data && current && (data.month !== current.month || data.year !== current.year)) void fetchClock();
+            else if (current) updateTimeRemaining(current);
+            return current;
+          });
+        }, 10000)
+      : undefined;
+
     return () => {
       subscription.unsubscribe();
       clearInterval(countdownInterval);
+      if (guestPoll) clearInterval(guestPoll);
     };
   }, [fetchClock, updateTimeRemaining]);
 

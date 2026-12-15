@@ -1,3 +1,4 @@
+import { enableGuestMode } from "../lib/guestClient";
 import React, { useState } from "react";
 import { useSound } from "../contexts/SoundContext";
 
@@ -175,6 +176,37 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   </div>
                   <div className="flex-1 text-white">
                     <p className="font-medium text-lg">Create Account</p>
+                  </div>
+                </div>
+
+                {/* Guest Card */}
+                <div
+                  onClick={enableGuestMode}
+                  className="cursor-pointer group"
+                  style={{
+                    width: "445px",
+                    height: "112.5px",
+                    background:
+                      "linear-gradient(90deg, #084DA3 0%, #508FD9 100%)",
+                    borderRadius: "4px 0px 0px 4px",
+                    padding: "15px 20px",
+                    display: "flex",
+                    gap: "15px",
+                  }}
+                >
+                  <div className="w-20 h-20 relative">
+                    <img
+                      src="/images/profile-duck.jpg"
+                      alt="Guest"
+                      className="w-20 h-20 object-cover border-2 border-transparent group-hover:border-[#FFCC00] transition-colors"
+                      style={{ borderRadius: "2px" }}
+                    />
+                  </div>
+                  <div className="flex-1 text-white">
+                    <h3 className="font-medium text-lg mb-1">Guest</h3>
+                    <p className="text-sm opacity-90">
+                      Play without an account. Saved in this browser only.
+                    </p>
                   </div>
                 </div>
               </>
